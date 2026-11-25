@@ -1,0 +1,39 @@
+# ════════════════════════════════════════════════════════════════
+# requirements-dev.txt — desenvolvimento local (notebooks, testes, qualidade)
+# Instalar no .venv do projeto:  python -m pip install -r requirements-dev.txt
+# ════════════════════════════════════════════════════════════════
+-r requirements.txt
+
+# ── Notebooks no VS Code ────────────────────────────────────────
+ipykernel
+nbformat                      # o fig.show() do plotly precisa dele dentro do notebook
+
+# ── Análise e visualização (Etapas 1 a 4) ───────────────────────
+matplotlib
+seaborn
+missingno                     # mapa de nulos (Etapa 1: 90 colunas, muitas com nulos)
+openpyxl                      # ler .xlsx nos notebooks
+
+# ── Estatística (Etapa 4) ───────────────────────────────────────
+scipy                         # Kruskal-Wallis, Spearman, qui-quadrado, Shapiro
+statsmodels                   # Q-Q plot, VIF (multicolinearidade), regressão com p-valores
+scikit-posthocs               # teste de Dunn: QUAIS bairros diferem depois do Kruskal-Wallis
+
+# ── Mapas (Etapas 4 e 9) ────────────────────────────────────────
+geopandas                     # lê o neighbourhoods.geojson; mapa coroplético por bairro
+# O mapa interativo usa o plotly, que já vem do requirements.txt
+
+# ── Modelagem (Etapas 6 a 8) ────────────────────────────────────
+lightgbm                      # gradient boosting rápido; aceita colunas categóricas
+xgboost                       # o outro boosting, para comparar no baseline
+optuna                        # tuning (NB04)
+shap                          # interpretabilidade (NB05)
+# A clusterização (Etapa 9) usa só o scikit-learn: KMeans, PCA, silhouette_score
+
+# ── Configuração do projeto (src/config.py) ─────────────────────
+pyyaml
+python-dotenv
+
+# ── Qualidade de código ─────────────────────────────────────────
+ruff
+pytest

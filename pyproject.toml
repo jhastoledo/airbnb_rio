@@ -1,0 +1,35 @@
+# Substitui o antigo setup.py.
+# Instalação editável (uma vez, com o .venv do projeto ativo):
+#     python -m pip install -e . --no-deps
+# Com um .venv por projeto, o pacote "src" instalado é sempre o DESTE projeto:
+# o --force-reinstall do template antigo deixa de ser necessário.
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airbnb_rio"
+version = "0.1.0"
+description = "Projeto de portfólio de Ciência de Dados"
+authors = [{ name = "Jhonnes Toledo" }]
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src", "src.*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Células de setup importam o que o notebook vai usar ao longo das seções
+"notebooks/*.ipynb" = ["F401"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

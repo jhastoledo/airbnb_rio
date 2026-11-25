@@ -1,0 +1,13 @@
+{
+  // Ambiente deste projeto (vale até você escolher outro manualmente)
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+
+  // Notebooks rodam a partir da RAIZ do projeto: "from src..." funciona
+  // e caminhos relativos partem da raiz (prefira CAMINHOS do src/config.py)
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+
+  // Testes (ícone de frasco → pytest na pasta tests/)
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests"]
+}

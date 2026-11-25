@@ -1,0 +1,123 @@
+{
+  // Snippets do projeto: numa célula de código, digite o prefixo (ex.: ds-setup)
+  // e aperte Tab ou Enter na sugestão. Substitui o antigo snippets_notebook.py.
+  "Setup do notebook": {
+    "scope": "python",
+    "prefix": "ds-setup",
+    "description": "Primeira célula: autoreload, imports, config, tema e trava de ambiente",
+    "body": [
+      "# ════════════════════════════════════════════════════════════════",
+      "# NB${1:0X} — ${2:Título} | ${3:Projeto}",
+      "# Célula 1 — Setup",
+      "# ════════════════════════════════════════════════════════════════",
+      "%load_ext autoreload",
+      "%autoreload 2",
+      "",
+      "import matplotlib.pyplot as plt",
+      "import numpy as np",
+      "import pandas as pd",
+      "import seaborn as sns",
+      "",
+      "from src.config import CAMINHOS, CONFIG",
+      "from src.utils import get_logger, verificar_ambiente",
+      "from src.viz_config import CORES, PALETTE, aplicar_tema_seaborn",
+      "",
+      "verificar_ambiente()  # para aqui se o kernel não for o .venv deste projeto",
+      "aplicar_tema_seaborn()",
+      "logger = get_logger(\"nb${1:0X}\")",
+      "RANDOM_STATE = CONFIG[\"dados\"][\"random_state\"]",
+      "",
+      "pd.set_option(\"display.max_columns\", None)",
+      "pd.set_option(\"display.width\", 140)",
+      "",
+      "print(\"✅ Setup configurado | SEED:\", RANDOM_STATE)",
+      "$0"
+    ]
+  },
+  "Carregar dados brutos (df_bruto + cópia)": {
+    "scope": "python",
+    "prefix": "ds-carregar",
+    "description": "Carrega em df_bruto (imutável) e trabalha numa cópia",
+    "body": [
+      "from src.data import carregar_bruto",
+      "",
+      "df_bruto = carregar_bruto(${1})  # sem argumento: caminhos.dados_brutos do config.yaml",
+      "df = df_bruto.copy()",
+      "print(f\"✅ Carregado: {len(df_bruto):,} linhas × {df_bruto.shape[1]} colunas\")",
+      "$0"
+    ]
+  },
+  "Proteção do df (célula idempotente)": {
+    "scope": "python",
+    "prefix": "ds-copy",
+    "description": "Primeira linha de células de limpeza: sempre parte do bruto",
+    "body": [
+      "df = df_bruto.copy()  # idempotente: pode rodar quantas vezes quiser",
+      "$0"
+    ]
+  },
+  "Salvar figura": {
+    "scope": "python",
+    "prefix": "ds-fig",
+    "description": "Salva a figura atual em reports/figures/",
+    "body": [
+      "fig.savefig(CAMINHOS.figures / \"${1:nome_da_figura}.png\", dpi=150, bbox_inches=\"tight\")",
+      "$0"
+    ]
+  },
+  "Trava de ambiente": {
+    "scope": "python",
+    "prefix": "ds-ambiente",
+    "description": "Confirma que o kernel é o .venv deste projeto",
+    "body": [
+      "from src.utils import verificar_ambiente",
+      "",
+      "print(verificar_ambiente())",
+      "$0"
+    ]
+  },
+  "Resumo do notebook": {
+    "scope": "python",
+    "prefix": "ds-resumo",
+    "description": "Bloco de fechamento do notebook",
+    "body": [
+      "print(\"\"\"",
+      "╔══════════════════════════════════════════════════════════════╗",
+      "║  RESUMO DO NB${1:0X} — ${2:TÍTULO}",
+      "╚══════════════════════════════════════════════════════════════╝",
+      "",
+      "O QUE FOI FEITO",
+      "  • ${3:...}",
+      "",
+      "ARTEFATOS",
+      "  • ${4:...}",
+      "",
+      "PRÓXIMO PASSO → ${5:NB0X+1}",
+      "  • ${6:...}",
+      "\"\"\")",
+      "$0"
+    ]
+  },
+  "Cabeçalho de notebook (Markdown)": {
+    "scope": "markdown",
+    "prefix": "ds-cabecalho",
+    "description": "Cabeçalho padrão: objetivo, inputs, outputs e roteiro",
+    "body": [
+      "# ${1:0X} — ${2:Título}",
+      "",
+      "**Objetivo:** ${3:...}",
+      "",
+      "**Inputs:** `${4:data/...}`",
+      "",
+      "**Outputs:** `${5:...}`",
+      "",
+      "---",
+      "",
+      "**Roteiro:**",
+      "",
+      "1. ${6:Setup}",
+      "2. ${7:...}",
+      "$0"
+    ]
+  }
+}

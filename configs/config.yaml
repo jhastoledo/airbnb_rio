@@ -1,0 +1,45 @@
+projeto:
+  nome: "airbnb_rio"
+  versao: "0.1.0"
+  autor: "Jhonnes Toledo"
+  # Uma frase: vira o subtítulo do relatório (NB06)
+  descricao: "Previsão do preço da diária e perfis de anúncios do Airbnb no Rio de Janeiro"
+
+caminhos:
+  dados_raw: "data/raw/"
+  dados_interim: "data/interim/"
+  dados_processed: "data/processed/"
+  modelos: "models/"
+  reports: "reports/"
+  figures: "reports/figures/"
+  dados_brutos: "listings.csv.gz"     # Inside Airbnb, Rio de Janeiro, 22/09/2026 (CC BY 4.0)
+  geojson_bairros: "neighbourhoods.geojson"   # contornos dos bairros, para os mapas
+
+dados:
+  test_size: 0.2
+  val_size: 0.1                       # informativo: não usado pelo código do template
+  random_state: 42
+  stratify: false                     # regressão: o alvo é contínuo, não há classes para estratificar
+  target_col: "price"                 # chega como texto ("$1,173.25"); vira número no NB02
+  id_col: "id"                        # identificador do anúncio: não entra no modelo
+
+modelo:
+  tipo: "random_forest"               # informativo: registro da escolha
+  params:
+    random_state: 42
+  cv_folds: 5
+  # Métrica do tuning (NB04). RMSE pune mais os erros grandes; com o alvo em log,
+  # ele mede erros relativos (errar R$ 100 numa diária de R$ 200 pesa mais que numa de R$ 2.000)
+  scoring: "neg_root_mean_squared_error"
+
+tuning:
+  n_trials: 30                        # NB04 (Optuna): ~38 mil linhas no treino; aumente se valer a pena
+
+avaliacao:
+  # Nomes de scoring do scikit-learn: dá para passar direto ao cross_validate.
+  # Os "neg_" são negativos (maior = melhor); inverta o sinal para ler o erro.
+  metricas: ["neg_root_mean_squared_error", "neg_mean_absolute_error", "r2"]
+
+deploy:
+  plataforma: "streamlit_cloud"
+  porta: 8501

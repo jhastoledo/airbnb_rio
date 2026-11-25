@@ -1,0 +1,76 @@
+# ════════════════════════════════════════════════════════════════
+# .gitignore — Template de projetos de portfólio DS (VS Code + Streamlit)
+# ════════════════════════════════════════════════════════════════
+
+# ── ⚠️ DEPLOY: environment.yml NÃO vai pro repo ─────────────────
+# O Streamlit Cloud prioriza environment.yml (conda) sobre o
+# requirements.txt e quebra a instalação de dependências.
+environment.yml
+
+# ── Ambiente ────────────────────────────────────────────────────
+.venv/
+venv/
+.conda/
+.env
+.env.*
+!.env.example
+
+# ── Dados (pastas ficam com .gitkeep; conteúdo bruto não) ───────
+data/raw/*
+data/interim/*
+data/external/*
+!data/**/.gitkeep
+# data/processed/ — MANTER no git (o app usa os parquets).
+# Exceção: intermediários grandes
+data/processed/*_bruto.parquet
+data/processed/*_brutas.parquet
+
+# ── Modelos ─────────────────────────────────────────────────────
+# models/ — MANTER no git (o app precisa de .joblib/.pkl/.json).
+# Checkpoints grandes de deep learning (> 100 MB, limite do GitHub) ficam fora:
+# publique os pesos no Hugging Face Hub e baixe em tempo de execução.
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.pt
+models/**/*.pth
+models/**/*.ckpt
+
+# ── Python ──────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+
+# ── Jupyter ─────────────────────────────────────────────────────
+.ipynb_checkpoints/
+.virtual_documents/
+
+# ── VS Code: só as configurações do projeto vão pro Git ─────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/*.code-snippets
+.idea/
+
+# ── Streamlit: segredos locais ──────────────────────────────────
+.streamlit/secrets.toml
+
+# ── Logs ────────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── OS ──────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Assets pessoais (foto do autor etc.) ────────────────────────
+# src/report.py trata a ausência com fallback (iniciais no lugar da foto).
+# Coloque a foto localmente em reports/assets/ (não sobe pro GitHub).
+reports/assets/

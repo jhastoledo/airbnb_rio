@@ -1,0 +1,11 @@
+{
+  // O VS Code sugere instalar estas extensões ao abrir o projeto
+  "recommendations": [
+    "ms-python.python",
+    "ms-toolsai.jupyter",
+    "ms-toolsai.datawrangler",
+    "charliermarsh.ruff",
+    "usernamehw.errorlens",
+    "mechatroner.rainbow-csv"
+  ]
+}

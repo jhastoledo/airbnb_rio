@@ -1,0 +1,34 @@
+# ════════════════════════════════════════════════════════════════
+# requirements.txt — o que o APP precisa (o Streamlit Cloud instala só este arquivo)
+# ════════════════════════════════════════════════════════════════
+# Bibliotecas usadas só nos notebooks ficam no requirements-dev.txt.
+#
+# ⚠️ REGRA DE OURO: fixe scikit-learn na MESMA versão usada no treino.
+# Se o Cloud instalar outra versão, o pipeline_final.joblib pode falhar
+# ao despicklar ou mudar de comportamento silenciosamente.
+# Confira a versão local com:  python -c "import sklearn; print(sklearn.__version__)"
+#
+# Para fixar as versões instaladas no .venv (PowerShell, com o .venv ativo):
+#   $diretas = "streamlit","pandas","numpy","scikit-learn","joblib","plotly","pyarrow"
+#   python -m pip freeze | Where-Object { ($_ -split "==")[0] -in $diretas }
+
+# ── Core ────────────────────────────────────────────────────────
+streamlit>=1.36
+pandas
+numpy
+scikit-learn==1.8.0          # ← AJUSTE para a versão de treino do projeto
+joblib
+
+# ── Visualização ────────────────────────────────────────────────
+plotly                        # gráficos interativos no app
+# matplotlib                  # descomente se o app renderizar figuras matplotlib
+
+# ── I/O de dados ────────────────────────────────────────────────
+pyarrow                       # ler/escrever .parquet
+# openpyxl                    # descomente se o app ler .xlsx
+
+# ── Extras do modelo (descomente se o app carregar um modelo que precise deles)
+# xgboost
+# lightgbm
+# imbalanced-learn            # se o pipeline salvo usar ImbPipeline / SMOTE
+# shap                        # se o app exibir interpretabilidade SHAP
