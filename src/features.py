@@ -14,6 +14,18 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from src.config import CONFIG
 
 
+def converter_preco(serie: pd.Series) -> pd.Series:
+    """Converte preços em texto ("$1,173.25") para float (1173.25).
+
+    O Inside Airbnb grava o preço com "$" e vírgula de milhar, mesmo quando a
+    moeda é o real. Vazios continuam NaN; texto que não seja preço também vira NaN.
+    """
+    if pd.api.types.is_numeric_dtype(serie):
+        return serie.astype("float64")
+    limpo = serie.str.replace(r"[$,\s]", "", regex=True)
+    return pd.to_numeric(limpo, errors="coerce").astype("float64")
+
+
 def dividir_treino_teste(
     df: pd.DataFrame,
     alvo: str | None = None,
