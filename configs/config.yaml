@@ -22,6 +22,9 @@ dados:
   stratify: false                     # regressão: o alvo é contínuo, não há classes para estratificar
   target_col: "price"                 # chega como texto ("$1,173.25"); vira número no NB02
   id_col: "id"                        # identificador do anúncio: não entra no modelo
+  # Filtro do alvo (NB01, seção 3.4): diárias fora desta faixa saem do dataset
+  preco_min: 30                       # abaixo: estadias longas com preço mensal diluído
+  preco_max: 10000                    # acima: 68% sem nenhuma review, preços que ninguém paga
 
 modelo:
   tipo: "random_forest"               # informativo: registro da escolha
