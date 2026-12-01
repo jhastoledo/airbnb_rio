@@ -19,8 +19,8 @@ neighborhood_overview,texto livre,float64,float64,100.0,1,descartar,100% nula
 host_about,texto livre,str,str,50.1,10390,descartar,"50% nulo e fala do anfitrião, não do imóvel"
 host_name,texto livre,str,str,0.0,10519,descartar,nome próprio: não explica preço
 host_since,anfitrião,float64,float64,100.0,1,descartar,100% nula
-hosts_time_as_user_years,anfitrião,float64,float64,0.0,19,investigar,Etapa 4: redundante com o tempo como anfitrião?
-hosts_time_as_user_months,anfitrião,float64,float64,0.0,13,investigar,resto em meses (0 a 11) da versão em anos
+hosts_time_as_user_years,anfitrião,float64,float64,0.0,19,descartar,"redundante com hosts_time_as_host_years (ρ = 0,75) e efeito parecido (5.1)"
+hosts_time_as_user_months,anfitrião,float64,float64,0.0,13,descartar,"resto em meses, sem relação com o preço (ρ = −0,01)"
 hosts_time_as_host_years,anfitrião,float64,float64,0.0,17,manter,experiência do anfitrião
 hosts_time_as_host_months,anfitrião,float64,float64,0.0,13,converter,resto em meses (0 a 11): somar com os anos -> tempo total em anos (Etapa 5)
 host_location,anfitrião,str,str,22.8,704,descartar,"23% nulo, texto livre; fala do anfitrião"
@@ -32,7 +32,7 @@ host_neighbourhood,anfitrião,float64,float64,100.0,1,descartar,100% nula
 host_listings_count,anfitrião,int64,int64,0.0,116,descartar,redundante com calculated_host_listings_count
 host_total_listings_count,anfitrião,float64,float64,100.0,1,descartar,100% nula
 host_verifications,anfitrião,float64,float64,100.0,1,descartar,100% nula
-host_has_profile_pic,anfitrião,str,bool,0.0,2,converter,'t'/'f' -> True/False
+host_has_profile_pic,anfitrião,str,bool,0.0,2,descartar,"quase constante (96% sim) e efeito desprezível, r = 0,04 (4.5 e 5.4)"
 host_identity_verified,anfitrião,str,bool,0.0,2,descartar,"quase constante: 99,9% 't'"
 neighbourhood,localização,float64,float64,100.0,1,descartar,100% nula
 neighbourhood_cleansed,localização,str,category,0.0,156,manter,bairro (156 valores): variável central
@@ -54,7 +54,7 @@ price_quote_total_price,preço e cotação,float64,float64,8.5,10087,descartar,"
 price_quote_price_per_night,preço e cotação,float64,float64,8.5,11353,descartar,"vazamento: é a diária (ρ = 1,00; igual ao price em 91,5%)"
 price_quote_raw,preço e cotação,str,dict (JSON),7.3,37031,descartar,vazamento: JSON com toda a cotação
 minimum_nights,regras de estadia,float64,int64,0.6,71,manter,mínimo de noites
-maximum_nights,regras de estadia,float64,int64,0.6,191,manter,máximo de noites
+maximum_nights,regras de estadia,float64,int64,0.6,191,descartar,"61,6% em valores-padrão da plataforma e ρ = −0,07 (4.3 e 5.1)"
 minimum_minimum_nights,regras de estadia,float64,int64,0.6,71,descartar,idêntica a minimum_nights
 maximum_minimum_nights,regras de estadia,float64,int64,0.6,89,descartar,"derivada do calendário, redundante"
 minimum_maximum_nights,regras de estadia,float64,int64,0.6,191,descartar,"derivada do calendário, redundante"
@@ -84,8 +84,8 @@ reviews_per_month,reviews e desempenho,float64,float64,18.8,842,descartar,histó
 estimated_occupancy_l365d,reviews e desempenho,int64,int64,0.0,91,descartar,"histórico: não existe no cadastro de um anúncio novo (estimada a partir das reviews: ρ = 0,99)"
 estimated_revenue_l365d,reviews e desempenho,float64,float64,8.5,16546,descartar,"VAZAMENTO: é price × ocupação estimada (correlação 1,00)"
 calculated_host_listings_count,contagens do anfitrião,int64,int64,0.0,75,manter,anúncios do anfitrião no Rio: amador x profissional
-calculated_host_listings_count_entire_homes,contagens do anfitrião,int64,int64,0.0,74,investigar,Etapa 4: acrescenta algo ao total?
-calculated_host_listings_count_private_rooms,contagens do anfitrião,int64,int64,0.0,22,investigar,Etapa 4: acrescenta algo ao total?
-calculated_host_listings_count_shared_rooms,contagens do anfitrião,int64,int64,0.0,18,investigar,Etapa 4: acrescenta algo ao total?
+calculated_host_listings_count_entire_homes,contagens do anfitrião,int64,int64,0.0,74,descartar,o sinal some dentro do tipo de quarto (5.6); o total já soma os subtotais
+calculated_host_listings_count_private_rooms,contagens do anfitrião,int64,int64,0.0,22,descartar,o sinal some dentro do tipo de quarto (5.6); o total já soma os subtotais
+calculated_host_listings_count_shared_rooms,contagens do anfitrião,int64,int64,0.0,18,descartar,o sinal some dentro do tipo de quarto (5.6); o total já soma os subtotais
 license,outros,float64,float64,100.0,1,descartar,100% nula
 instant_bookable,outros,float64,float64,100.0,1,descartar,100% nula
