@@ -4,14 +4,19 @@ As features específicas de cada projeto entram aqui como funções que recebem
 e devolvem DataFrames, sem alterar o original (use df.copy()).
 """
 
+import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.model_selection import train_test_split
+from sklearn.neighbors import BallTree
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from src.config import CONFIG
+
+RAIO_TERRA_KM = 6371.0
 
 
 def converter_preco(serie: pd.Series) -> pd.Series:
@@ -54,6 +59,38 @@ def tempo_como_anfitriao(anos: pd.Series, meses: pd.Series) -> pd.Series:
     anos = anos.fillna(0)
     meses = meses.fillna(0)
     return (anos + meses / 12).astype("float64")
+
+
+def pontos_da_orla(
+    bairros, nomes: list[str], margem_graus: float = 0.0005
+) -> np.ndarray:
+    """Pontos (lat, lon) da costa dos bairros indicados, tirados do contorno da cidade.
+
+    `bairros` é o GeoDataFrame do neighbourhoods.geojson. A costa é o contorno
+    externo do maior polígono da cidade (o continente, sem as ilhas); fica só o
+    trecho que encosta nos bairros da lista. Devolve um array (n, 2) em graus.
+    Cada coordenada vem como (lon, lat) ou (lon, lat, altitude): fica só (lat, lon).
+    """
+    cidade = bairros.geometry.union_all()
+    continente = max(getattr(cidade, "geoms", [cidade]), key=lambda p: p.area)
+    praias = bairros.loc[bairros["neighbourhood"].isin(nomes)].geometry.union_all()
+    costa = continente.exterior.intersection(praias.buffer(margem_graus))
+    coordenadas = [
+        ponto for linha in getattr(costa, "geoms", [costa]) for ponto in linha.coords
+    ]
+    return np.array([(ponto[1], ponto[0]) for ponto in coordenadas])
+
+
+def distancia_ate_orla_km(
+    lat: pd.Series, lon: pd.Series, pontos_orla: np.ndarray
+) -> pd.Series:
+    """Distância em km de cada ponto até o ponto mais próximo da orla (haversine)."""
+    arvore = BallTree(np.radians(pontos_orla), metric="haversine")
+    consulta = np.radians(np.column_stack([lat, lon]))
+    distancia, _ = arvore.query(consulta, k=1)
+    return pd.Series(
+        distancia[:, 0] * RAIO_TERRA_KM, index=lat.index, name="dist_orla_km"
+    )
 
 
 def dividir_treino_teste(

@@ -26,6 +26,10 @@ dados:
   preco_min: 30                       # abaixo: estadias longas com preço mensal diluído
   preco_max: 10000                    # acima: 68% sem nenhuma review, preços que ninguém paga
 
+features:
+  # Bairros cuja costa oceânica forma a orla da distância até a praia (NB02, seção 4.1)
+  bairros_orla: ["Leme", "Copacabana", "Ipanema", "Leblon", "São Conrado", "Joá", "Barra da Tijuca", "Recreio dos Bandeirantes", "Grumari"]
+
 modelo:
   tipo: "random_forest"               # informativo: registro da escolha
   params:

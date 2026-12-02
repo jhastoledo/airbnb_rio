@@ -1,11 +1,16 @@
+import geopandas as gpd
 import numpy as np
 import pandas as pd
+import pytest
+from shapely.geometry import box
 
 from src.features import (
     converter_booleano,
     converter_preco,
     criar_preprocessamento,
+    distancia_ate_orla_km,
     extrair_banheiros,
+    pontos_da_orla,
     tempo_como_anfitriao,
 )
 
@@ -84,3 +89,24 @@ def test_extrair_banheiros_mantem_indice():
 def test_tempo_como_anfitriao_soma_meses():
     resultado = tempo_como_anfitriao(pd.Series([2, 0]), pd.Series([6, 3]))
     assert resultado.tolist() == [2.5, 0.25]
+
+
+def test_distancia_ate_orla_km():
+    orla = np.array([[-22.97, -43.18]])
+    lat = pd.Series([-22.97, -22.96], index=["na_praia", "um_km"])
+    lon = pd.Series([-43.18, -43.18], index=["na_praia", "um_km"])
+    resultado = distancia_ate_orla_km(lat, lon, orla)
+    assert resultado["na_praia"] == pytest.approx(0, abs=1e-9)
+    assert resultado["um_km"] == pytest.approx(1.112, abs=0.01)
+    assert resultado.index.tolist() == ["na_praia", "um_km"]
+
+
+def test_pontos_da_orla_so_no_bairro_de_praia():
+    bairros = gpd.GeoDataFrame(
+        {"neighbourhood": ["Praia", "Interior"]},
+        geometry=[box(0, 0, 1, 1), box(1, 0, 2, 1)],
+        crs="EPSG:4326",
+    )
+    pontos = pontos_da_orla(bairros, ["Praia"])
+    assert pontos.shape[1] == 2 and len(pontos) > 0
+    assert (pontos[:, 1] <= 1.001).all()
