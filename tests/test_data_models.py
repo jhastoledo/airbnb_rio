@@ -56,3 +56,15 @@ def test_salvar_e_carregar_modelo(tmp_path, df_exemplo):
         carregado.predict(df_exemplo[["x1", "x2"]])
         == modelo.predict(df_exemplo[["x1", "x2"]])
     ).all()
+
+
+def test_dividir_treino_teste_agrupado_nao_mistura_grupos():
+    df = pd.DataFrame(
+        {"anfitriao": [i // 4 for i in range(40)], "x": range(40), "alvo": range(40)}
+    )
+    X_tr, X_te, y_tr, y_te = dividir_treino_teste(
+        df, alvo="alvo", test_size=0.2, grupo="anfitriao"
+    )
+    assert set(X_tr["anfitriao"]).isdisjoint(X_te["anfitriao"])
+    assert len(X_tr) + len(X_te) == 40
+    assert len(X_te) == 8

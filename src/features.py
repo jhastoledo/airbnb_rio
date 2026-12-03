@@ -9,10 +9,9 @@ import re
 
 import numpy as np
 import pandas as pd
-import sklearn
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import GroupShuffleSplit, train_test_split
 from sklearn.neighbors import BallTree
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -133,22 +132,38 @@ def dividir_treino_teste(
     test_size: float | None = None,
     random_state: int | None = None,
     estratificar: bool | None = None,
+    grupo: str | None = None,
 ):
-    """Divide em X_treino, X_teste, y_treino, y_teste com os padrões do config.yaml.
+    """Divide o DataFrame em treino e teste (X_treino, X_teste, y_treino, y_teste) com os padrões do config.yaml.
 
     Parâmetros não informados vêm de `dados` no config.yaml
     (target_col, test_size, random_state, stratify).
+
+    Com `grupo` (ex.: "host_id"), todas as linhas de um mesmo grupo ficam do
+    mesmo lado, via GroupShuffleSplit. A proporção do teste fica perto de
+    test_size, mas não exata, porque os grupos têm tamanhos diferentes.
     """
     cfg = CONFIG.get("dados", {})
     alvo = alvo or cfg.get("target_col")
     if not alvo:
-        raise ValueError("Informe `alvo` ou preencha dados.target_col no config.yaml.")
-    test_size = cfg.get("test_size", 0.2) if test_size is None else test_size
+        raise ValueError("É preciso informar o nome da coluna alvo (target_col).")
+    test_size = cfg.get("test_size, 0.2") if test_size is None else test_size
     random_state = cfg.get("random_state", 42) if random_state is None else random_state
     estratificar = cfg.get("stratify", False) if estratificar is None else estratificar
 
     X = df.drop(columns=[alvo])
     y = df[alvo]
+    if grupo is not None:
+        divisor = GroupShuffleSplit(
+            n_splits=1, test_size=test_size, random_state=random_state
+        )
+        idx_treino, idx_teste = next(divisor.split(X, y, groups=df[grupo]))
+        return (
+            X.iloc[idx_treino],
+            X.iloc[idx_teste],
+            y.iloc[idx_treino],
+            y.iloc[idx_teste],
+        )
     return train_test_split(
         X,
         y,
