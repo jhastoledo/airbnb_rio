@@ -10,7 +10,9 @@ from src.features import (
     criar_preprocessamento,
     distancia_ate_orla_km,
     extrair_banheiros,
+    parsear_amenidades,
     pontos_da_orla,
+    sinais_do_texto,
     tempo_como_anfitriao,
 )
 
@@ -110,3 +112,29 @@ def test_pontos_da_orla_so_no_bairro_de_praia():
     pontos = pontos_da_orla(bairros, ["Praia"])
     assert pontos.shape[1] == 2 and len(pontos) > 0
     assert (pontos[:, 1] <= 1.001).all()
+
+
+def test_parsear_amenidades_normaliza_e_trata_vazio():
+    entrada = pd.Series(['["Wifi", " Kitchen", "wifi"]', None])
+    resultado = parsear_amenidades(entrada)
+    assert resultado.tolist() == [["kitchen", "wifi"], []]
+
+
+def test_sinais_do_texto():
+    nome = pd.Series(["Cobertura com vista mar", "Quarto simples"], index=[1, 2])
+    descricao = pd.Series([None, "Luxury apartment"], index=[1, 2])
+    palavras = {
+        "cobertura": ["cobertura", "penthouse"],
+        "vista_mar": ["vista mar"],
+        "luxo": ["luxo", "luxury"],
+    }
+    resultado = sinais_do_texto(nome, descricao, palavras)
+    assert resultado.columns.tolist() == [
+        "texto_cobertura",
+        "texto_vista_mar",
+        "texto_luxo",
+    ]
+    assert resultado["texto_cobertura"].tolist() == [True, False]
+    assert resultado["texto_vista_mar"].tolist() == [True, False]
+    assert resultado["texto_luxo"].tolist() == [False, True]
+    assert resultado.index.tolist() == [1, 2]

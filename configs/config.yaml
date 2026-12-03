@@ -29,6 +29,11 @@ dados:
 features:
   # Bairros cuja costa oceânica forma a orla da distância até a praia (NB02, seção 4.1)
   bairros_orla: ["Leme", "Copacabana", "Ipanema", "Leblon", "São Conrado", "Joá", "Barra da Tijuca", "Recreio dos Bandeirantes", "Grumari"]
+    # Grupos de palavras procurados no título e na descrição (NB02, seção 4.3)
+  palavras_texto:
+    cobertura: ["cobertura", "penthouse"]
+    vista_mar: ["vista mar", "vista para o mar", "sea view", "ocean view", "frente mar", "beachfront", "pé na areia"]
+    luxo: ["luxo", "luxury", "alto padrão"]
 
 modelo:
   tipo: "random_forest"               # informativo: registro da escolha

@@ -4,6 +4,9 @@ As features específicas de cada projeto entram aqui como funções que recebem
 e devolvem DataFrames, sem alterar o original (use df.copy()).
 """
 
+import json
+import re
+
 import numpy as np
 import pandas as pd
 import sklearn
@@ -91,6 +94,37 @@ def distancia_ate_orla_km(
     return pd.Series(
         distancia[:, 0] * RAIO_TERRA_KM, index=lat.index, name="dist_orla_km"
     )
+
+
+def parsear_amenidades(serie: pd.Series) -> pd.Series:
+    """Converte o texto JSON das amenidades em listas de nomes normalizados.
+
+    '["Wifi", " Kitchen"]' -> ["kitchen", "wifi"]: minúsculas, sem espaços nas
+    pontas, sem repetidos e em ordem alfabética. Vazio vira lista vazia.
+    """
+    return (
+        serie.fillna("[]")
+        .map(json.loads)
+        .map(lambda itens: sorted({item.strip().lower() for item in itens}))
+    )
+
+
+def sinais_do_texto(
+    nome: pd.Series, descricao: pd.Series, palavras: dict[str, list[str]]
+) -> pd.DataFrame:
+    """Uma flag por grupo de palavras-chave, procuradas no título e na descrição.
+
+    `palavras` mapeia o nome da flag para os termos que a ativam, por exemplo
+    {"cobertura": ["cobertura", "penthouse"]} -> coluna texto_cobertura.
+    """
+    texto = (nome.fillna("") + " " + descricao.fillna("")).str.lower()
+    flags = {
+        f"texto_{chave}": texto.str.contains(
+            "|".join(map(re.escape, termos)), regex=True
+        )
+        for chave, termos in palavras.items()
+    }
+    return pd.DataFrame(flags, index=nome.index)
 
 
 def dividir_treino_teste(
