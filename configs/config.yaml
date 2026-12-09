@@ -40,13 +40,14 @@ features:
   amenidades_max_pct: 0.95
 
 modelo:
-  tipo: "random_forest"               # informativo: registro da escolha
+  tipo: "a definir no NB03"           # informativo: registro da escolha
   params:
     random_state: 42
   cv_folds: 5
-  # Métrica do tuning (NB04). RMSE pune mais os erros grandes; com o alvo em log,
-  # ele mede erros relativos (errar R$ 100 numa diária de R$ 200 pesa mais que numa de R$ 2.000)
-  scoring: "neg_root_mean_squared_error"
+  min_frequencia_categoria: 30        # categoria com menos anúncios no treino vira "infrequente"
+  # Métrica do tuning (NB04): RMSLE = erro no log do preço = erro RELATIVO.
+  # Errar R$ 100 numa diária de R$ 200 pesa muito mais que numa de R$ 2.000.
+  scoring: "neg_root_mean_squared_log_error"
 
 tuning:
   n_trials: 30                        # NB04 (Optuna): ~38 mil linhas no treino; aumente se valer a pena
@@ -54,7 +55,7 @@ tuning:
 avaliacao:
   # Nomes de scoring do scikit-learn: dá para passar direto ao cross_validate.
   # Os "neg_" são negativos (maior = melhor); inverta o sinal para ler o erro.
-  metricas: ["neg_root_mean_squared_error", "neg_mean_absolute_error", "r2"]
+  metricas: ["neg_root_mean_squared_log_error", "neg_root_mean_squared_error", "neg_mean_absolute_error", "r2"]
 
 deploy:
   plataforma: "streamlit_cloud"

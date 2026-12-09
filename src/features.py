@@ -15,7 +15,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.model_selection import GroupShuffleSplit, train_test_split
 from sklearn.neighbors import BallTree
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
 from src.config import CONFIG
 
@@ -198,24 +198,48 @@ def dividir_treino_teste(
     )
 
 
-def criar_preprocessamento(
-    colunas_num: list[str], colunas_cat: list[str]
-) -> ColumnTransformer:
-    """Pré-processamento padrão para dados tabulares (usado no NB03 e no NB04).
+def para_float(X):
+    """Converte para float64; o booleano do pandas com <NA> vira 1.0, 0.0 e NaN."""
+    return X.astype("float64")
 
-    Numéricas: mediana + StandardScaler. Categóricas: moda + OneHotEncoder
-    (categorias novas na inferência viram zeros, sem erro). Fica dentro do
-    Pipeline, então é ajustado só no treino de cada fold: sem vazamento.
+
+def criar_preprocessamento(
+    colunas_num: list[str],
+    colunas_cat: list[str],
+    colunas_bin: list[str] | None = None,
+    min_frequencia: int | None = None,
+) -> ColumnTransformer:
+    """Pré-processamento padrão para dados tabulares (usado no NB03 e NB04).
+
+    Numéricas: mediana + StandardScaler. Categóricas: moda + OneHotEncoder; com
+    'min_frequencia', categorias com menos exemplos no treino viram uma coluna
+    "infrequente" (e categorias novas também). Binárias: float + moda.
+    Fica dentro do Pipeline, então é ajustado no treno de cada fold.
     """
     numericas = Pipeline(
         [("imputar", SimpleImputer(strategy="median")), ("escalar", StandardScaler())]
     )
+    if min_frequencia:
+        ohe = OneHotEncoder(
+            handle_unknown="infrequent_if_exist",
+            min_frequency=min_frequencia,
+            sparse_output=False,
+        )
+    else:
+        ohe = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
     categoricas = Pipeline(
+        [("imputar", SimpleImputer(strategy="most_frequent")), ("ohe", ohe)]
+    )
+    binarias = Pipeline(
         [
+            ("float", FunctionTransformer(para_float)),
             ("imputar", SimpleImputer(strategy="most_frequent")),
-            ("ohe", OneHotEncoder(handle_unknown="ignore")),
         ]
     )
     return ColumnTransformer(
-        [("num", numericas, colunas_num), ("cat", categoricas, colunas_cat)]
+        [
+            ("num", numericas, colunas_num),
+            ("cat", categoricas, colunas_cat),
+            ("bin", binarias, colunas_bin or []),
+        ]
     )

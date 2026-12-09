@@ -1,4 +1,5 @@
 import geopandas as gpd
+import joblib
 import numpy as np
 import pandas as pd
 import pytest
@@ -153,3 +154,21 @@ def test_colunas_de_amenidades():
     assert resultado.columns.tolist() == ["amen_air_conditioning", "amen_wifi"]
     assert resultado.loc[7].tolist() == [True, True]
     assert resultado.loc[8].tolist() == [False, False]
+
+
+def test_criar_preprocessamento_binarias_e_categorias_raras(tmp_path):
+    X = pd.DataFrame(
+        {
+            "area": [50.0, 70.0, 90.0, 60.0, 80.0],
+            "bairro": ["A", "A", "A", "B", "C"],
+            "superhost": pd.array([True, False, None, True, False], dtype="boolean"),
+        }
+    )
+    prep = criar_preprocessamento(["area"], ["bairro"], ["superhost"], min_frequencia=2)
+    saida = prep.fit_transform(X)
+    # 1 numérica + "A" + "infrequente" (B e C) + 1 binária
+    assert saida.shape == (5, 4)
+    assert not np.isnan(saida).any()
+    caminho = tmp_path / "prep.joblib"
+    joblib.dump(prep, caminho)
+    assert joblib.load(caminho).transform(X).shape == (5, 4)
