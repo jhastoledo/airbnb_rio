@@ -1,10 +1,12 @@
+import numpy as np
 import pandas as pd
 import pytest
+from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import LogisticRegression
 
 from src.data import carregar_processado, ler_arquivo, salvar_processado
 from src.features import dividir_treino_teste
-from src.models import carregar_modelo, salvar_modelo
+from src.models import carregar_modelo, montar_modelo, salvar_modelo
 
 
 @pytest.fixture
@@ -68,3 +70,19 @@ def test_dividir_treino_teste_agrupado_nao_mistura_grupos():
     assert set(X_tr["anfitriao"]).isdisjoint(X_te["anfitriao"])
     assert len(X_tr) + len(X_te) == 40
     assert len(X_te) == 8
+
+
+def test_montar_modelo_treina_no_log_e_preve_em_reais():
+    X = pd.DataFrame(
+        {
+            "area": [50.0, 60.0, 70.0, 80.0],
+            "bairro": ["A", "A", "B", "B"],
+            "flag": pd.array([True, False, True, None], dtype="boolean"),
+        }
+    )
+    y = pd.Series([100.0, 200.0, 400.0, 800.0])
+    colunas = {"numericas": ["area"], "categoricas": ["bairro"], "binarias": ["flag"]}
+    modelo = montar_modelo(DummyRegressor(strategy="mean"), colunas).fit(X, y)
+    # a média é calculada no log e a previsão volta para reais
+    esperado = np.expm1(np.log1p(y).mean())
+    assert np.allclose(modelo.predict(X), esperado)
