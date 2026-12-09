@@ -40,7 +40,7 @@ features:
   amenidades_max_pct: 0.95
 
 modelo:
-  tipo: "a definir no NB03"           # informativo: registro da escolha
+  tipo: "lightgbm"                    # escolhido no NB03 (empate com o HistGradientBoosting, mais rápido)
   params:
     random_state: 42
   cv_folds: 5
