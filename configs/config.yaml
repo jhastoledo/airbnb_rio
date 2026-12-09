@@ -35,6 +35,9 @@ features:
     cobertura: ["cobertura", "penthouse"]
     vista_mar: ["vista mar", "vista para o mar", "sea view", "ocean view", "frente mar", "beachfront", "pé na areia"]
     luxo: ["luxo", "luxury", "alto padrão"]
+  # Amenidade vira coluna se estiver nesta faixa de anúncios do TREINO (NB02, seção 6)
+    amenidades_min_pct: 0.05
+    amenidades_max_pct: 0.95
 
 modelo:
   tipo: "random_forest"               # informativo: registro da escolha

@@ -6,6 +6,7 @@ e devolvem DataFrames, sem alterar o original (use df.copy()).
 
 import json
 import re
+from collections import Counter
 
 import numpy as np
 import pandas as pd
@@ -124,6 +125,30 @@ def sinais_do_texto(
         for chave, termos in palavras.items()
     }
     return pd.DataFrame(flags, index=nome.index)
+
+
+def amenidades_frequentes(
+    listas: pd.Series, min_pct: float, max_pct: float
+) -> list[str]:
+    """Amenidades presentes numa fração entre min_pct e max_pct dos anúncios.
+
+    Use só no treino: a lista escolhida é aplicada depois ao teste e ao app.
+    """
+    contagem = Counter(item for lista in listas for item in lista)
+    total = len(listas)
+    return sorted(a for a, n in contagem.items() if min_pct <= n / total <= max_pct)
+
+
+def colunas_de_amenidades(listas: pd.Series, amenidades: list[str]) -> pd.DataFrame:
+    """Uma coluna booleana por amenidade escolhida, com o nome amen_<amenidade>."""
+    conjuntos = listas.map(set)
+    colunas = {
+        "amen_" + re.sub(r"\W+", "_", amenidade).strip("_"): conjuntos.map(
+            lambda itens, a=amenidade: a in itens
+        )
+        for amenidade in amenidades
+    }
+    return pd.DataFrame(colunas, index=listas.index)
 
 
 def dividir_treino_teste(

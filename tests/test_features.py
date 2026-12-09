@@ -5,6 +5,8 @@ import pytest
 from shapely.geometry import box
 
 from src.features import (
+    amenidades_frequentes,
+    colunas_de_amenidades,
     converter_booleano,
     converter_preco,
     criar_preprocessamento,
@@ -138,3 +140,16 @@ def test_sinais_do_texto():
     assert resultado["texto_vista_mar"].tolist() == [True, False]
     assert resultado["texto_luxo"].tolist() == [False, True]
     assert resultado.index.tolist() == [1, 2]
+
+
+def test_amenidades_frequentes_respeita_os_limites():
+    listas = pd.Series([["wifi", "tv"], ["wifi"], ["wifi", "pool"], ["wifi", "tv"]])
+    assert amenidades_frequentes(listas, min_pct=0.3, max_pct=0.9) == ["tv"]
+
+
+def test_colunas_de_amenidades():
+    listas = pd.Series([["wifi", "air conditioning"], []], index=[7, 8])
+    resultado = colunas_de_amenidades(listas, ["air conditioning", "wifi"])
+    assert resultado.columns.tolist() == ["amen_air_conditioning", "amen_wifi"]
+    assert resultado.loc[7].tolist() == [True, True]
+    assert resultado.loc[8].tolist() == [False, False]
