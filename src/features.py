@@ -243,3 +243,27 @@ def criar_preprocessamento(
             ("bin", binarias, colunas_bin or []),
         ]
     )
+
+
+def variaveis_cluster(df: pd.DataFrame) -> pd.DataFrame:
+    """Variáveis da clusterização dos anúncios (Etapa 9), sem o preço.
+
+    Contagens e distâncias de cauda longa entram em log1p, para que poucos
+    anúncios extremos não dominem as distâncias do KMeans. Booleanos viram
+    0/1 (NaN onde faltar; o imputador do pipeline completa).
+    """
+    return pd.DataFrame(
+        {
+            "hospedes": np.log1p(df["accommodates"]),
+            "quartos": np.log1p(df["bedrooms"]),
+            "banheiros": np.log1p(df["banheiros"]),
+            "dist_orla": np.log1p(df["dist_orla_km"]),
+            "minimo_noites": np.log1p(df["minimum_nights"]),
+            "n_amenidades": df["n_amenidades"],
+            "anuncios_anfitriao": np.log1p(df["calculated_host_listings_count"]),
+            "imovel_inteiro": df["room_type"].eq("Entire home/apt").astype("float64"),
+            "banheiro_compartilhado": df["banheiro_compartilhado"].astype("float64"),
+            "piscina": df["amen_pool"].astype("float64"),
+        },
+        index=df.index,
+    )

@@ -17,6 +17,7 @@ from src.features import (
     pontos_da_orla,
     sinais_do_texto,
     tempo_como_anfitriao,
+    variaveis_cluster,
 )
 
 
@@ -172,3 +173,29 @@ def test_criar_preprocessamento_binarias_e_categorias_raras(tmp_path):
     caminho = tmp_path / "prep.joblib"
     joblib.dump(prep, caminho)
     assert joblib.load(caminho).transform(X).shape == (5, 4)
+
+
+def test_variaveis_cluster_transforma_e_preserva_o_indice():
+    df = pd.DataFrame(
+        {
+            "accommodates": [1, 3],
+            "bedrooms": [1.0, np.nan],
+            "banheiros": [1.0, 2.0],
+            "dist_orla_km": [0.0, 1.0],
+            "minimum_nights": [1, 30],
+            "n_amenidades": [10, 20],
+            "calculated_host_listings_count": [1, 5],
+            "room_type": ["Entire home/apt", "Private room"],
+            "banheiro_compartilhado": [False, True],
+            "amen_pool": [True, False],
+        },
+        index=[101, 202],
+    )
+    v = variaveis_cluster(df)
+
+    assert v.shape == (2, 10)
+    assert v.index.tolist() == [101, 202]
+    assert v.loc[101, "hospedes"] == pytest.approx(np.log1p(1))
+    assert v["imovel_inteiro"].tolist() == [1.0, 0.0]
+    assert v["piscina"].tolist() == [1.0, 0.0]
+    assert np.isnan(v.loc[202, "quartos"])
