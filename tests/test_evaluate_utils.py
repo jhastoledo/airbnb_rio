@@ -1,7 +1,8 @@
+import numpy as np
 import pytest
 
 from src.config import ROOT
-from src.evaluate import comparar_modelos, metricas_classificacao
+from src.evaluate import comparar_modelos, metricas_classificacao, metricas_regressao
 from src.utils import verificar_ambiente
 
 
@@ -40,3 +41,20 @@ def test_verificar_ambiente_aceita_caminho_relativo(monkeypatch):
     monkeypatch.chdir(ROOT / "notebooks")
     relativo = str(ROOT.joinpath(".venv", "Scripts", "python.exe").relative_to(ROOT))
     assert verificar_ambiente("../" + relativo).name == "python.exe"
+
+
+def test_metricas_regressao_valores_conhecidos():
+    y_true = [100.0, 200.0]
+    y_pred = [110.0, 180.0]
+    m = metricas_regressao(y_true, y_pred)
+    assert m["MAE"] == pytest.approx(15.0)
+    assert m["RMSE"] == pytest.approx(np.sqrt((10**2 + 20**2) / 2))
+    assert m["MdAPE"] == pytest.approx(0.10)
+    erros_log = np.log1p(y_pred) - np.log1p(y_true)
+    assert m["RMSLE"] == pytest.approx(np.sqrt(np.mean(erros_log**2)))
+
+
+def test_metricas_regressao_previsao_perfeita():
+    m = metricas_regressao([100.0, 300.0], [100.0, 300.0])
+    assert m["RMSLE"] == pytest.approx(0.0)
+    assert m["R2"] == pytest.approx(1.0)

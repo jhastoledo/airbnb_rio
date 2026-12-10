@@ -29,6 +29,6 @@ pyarrow                       # ler/escrever .parquet
 
 # ── Extras do modelo (descomente se o app carregar um modelo que precise deles)
 # xgboost
-# lightgbm
+lightgbm==4.7.0               # o modelo final (NB04); mesma versão do treino
 # imbalanced-learn            # se o pipeline salvo usar ImbPipeline / SMOTE
 # shap                        # se o app exibir interpretabilidade SHAP
