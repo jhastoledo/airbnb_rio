@@ -1,0 +1,34 @@
+{
+  "data_treino": "2026-12-10T15:06:10",
+  "modelo": "LightGBM em pipeline, alvo em log1p (TransformedTargetRegressor)",
+  "hiperparametros": {
+    "n_estimators": 900,
+    "learning_rate": 0.02447703178833465,
+    "num_leaves": 38,
+    "min_child_samples": 71,
+    "subsample": 0.8292149267971853,
+    "colsample_bytree": 0.4754646051289395,
+    "reg_alpha": 0.25051195727993586,
+    "reg_lambda": 0.029529591285220314
+  },
+  "rmsle_validacao_cruzada": 0.4865879847908813,
+  "metricas_teste": {
+    "RMSLE": 0.49768729908520454,
+    "RMSE": 706.8224627706014,
+    "MAE": 294.83148788046134,
+    "MdAPE": 0.2685800350939225,
+    "R2": 0.5153896513720132
+  },
+  "n_treino": 34815,
+  "n_teste": 9032,
+  "filtro_preco": [
+    30,
+    10000
+  ],
+  "versoes": {
+    "python": "3.13.9",
+    "scikit-learn": "1.8.0",
+    "lightgbm": "4.7.0",
+    "pandas": "3.1.1"
+  }
+}
