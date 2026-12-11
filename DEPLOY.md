@@ -49,8 +49,10 @@ os comandos abaixo servem para conferir ou refazer à mão.
 - [ ] **Dados brutos NÃO versionados** (`data/raw/` fica só com `.gitkeep`)
 - [ ] **Nenhum arquivo > 100 MB** (limite do GitHub)
       → `Get-ChildItem models, data\processed -Recurse -File | Select Name, @{N="MB";E={[math]::Round($_.Length/1MB,2)}} | Sort MB -Descending`
-- [ ] **App não importa de `src/`** (o Cloud não roda `pip install -e .`;
-      a lógica do app fica em `app/`)
+- [ ] **Raiz do repositório no caminho de importação** (o Cloud não roda
+      `pip install -e .`): o `app/main.py` faz `sys.path.insert(0, str(RAIZ))`
+      antes do `st.navigation`, para o app e o pipeline salvo (que referencia
+      funções do `src`) acharem o pacote `src`
 - [ ] **Paths deploy-safe**: `Path(__file__).resolve().parent.parent`,
       nunca caminhos absolutos nem `os.getcwd()`
 - [ ] **Testar o app localmente** com o `.venv` ativo: `streamlit run app/main.py`
@@ -79,7 +81,7 @@ git push -u origin main
 |---|---|---|
 | `ModuleNotFoundError: plotly` (ou outra lib) | `environment.yml` sequestrou o build, ou a lib está só no `requirements-dev.txt` | `git rm --cached environment.yml`; mover a lib para o `requirements.txt` |
 | `ModuleNotFoundError: utils` / `style` | path dos imports | `sys.path.append(str(Path(__file__).resolve().parent.parent))` |
-| `ModuleNotFoundError: src` | app importa de `src/` (não instalado no Cloud) | mover a lógica para `app/utils.py` |
+| `ModuleNotFoundError: src` | o Cloud não instala o pacote `src` (não roda `pip install -e .`) | pôr a raiz do repositório no `sys.path` no `app/main.py`, antes do `st.navigation` (ver o `main.py` deste projeto) |
 | Erro ao despicklar o modelo | versão do sklearn diferente do treino | fixar a versão no `requirements.txt` |
 | Tema dark não aplica | pasta `streamlit/` sem o ponto | renomear para `.streamlit/` |
 | `FileNotFoundError` no artefato | path absoluto ou artefato não versionado | path relativo + conferir `.gitignore` |

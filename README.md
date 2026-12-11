@@ -1,10 +1,10 @@
 # Quanto vale uma diária no Rio? Previsão de preços do Airbnb
 
-[![CI](https://github.com/jhastoledo/airbnb_rio/actions/workflows/ci.yml/badge.svg)](https://github.com/jhastoledo/airbnb_rio/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-F7931E?logo=scikitlearn&logoColor=white) ![LightGBM](https://img.shields.io/badge/LightGBM-4.7-2E8B57) ![Optuna](https://img.shields.io/badge/Optuna-5.1-4B8BBE) ![SHAP](https://img.shields.io/badge/SHAP-0.54-FF0055) ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white) ![Dados](https://img.shields.io/badge/dados-Inside%20Airbnb-lightgrey) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+[![CI](https://github.com/jhastoledo/airbnb_rio/actions/workflows/ci.yml/badge.svg)](https://github.com/jhastoledo/airbnb_rio/actions/workflows/ci.yml) [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://airbnb-rio-jhonnes.streamlit.app/) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-F7931E?logo=scikitlearn&logoColor=white) ![LightGBM](https://img.shields.io/badge/LightGBM-4.7-2E8B57) ![Optuna](https://img.shields.io/badge/Optuna-5.1-4B8BBE) ![SHAP](https://img.shields.io/badge/SHAP-0.54-FF0055) ![Dados](https://img.shields.io/badge/dados-Inside%20Airbnb-lightgrey) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
 > Modelo que estima o preço da diária de um **anúncio novo** do Airbnb no Rio de Janeiro a partir do cadastro: tamanho, localização, tipo e amenidades. No teste, metade das previsões erra menos de **27%**, contra 44% de um chute pela mediana. Nos anúncios com preço validado por avaliações, o erro típico cai para **25%**.
 
-**App:** em breve · **Relatório:** [ver online](https://jhastoledo.github.io/airbnb_rio/reports/relatorio_final.html)
+**App:** [abrir o simulador](https://airbnb-rio-jhonnes.streamlit.app/) · **Relatório:** [ver online](https://jhastoledo.github.io/airbnb_rio/reports/relatorio_final.html)
 
 ## Destaques
 
