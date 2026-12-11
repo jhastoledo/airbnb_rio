@@ -3,32 +3,23 @@
 # ════════════════════════════════════════════════════════════════
 # Bibliotecas usadas só nos notebooks ficam no requirements-dev.txt.
 #
-# ⚠️ REGRA DE OURO: fixe scikit-learn na MESMA versão usada no treino.
-# Se o Cloud instalar outra versão, o pipeline_final.joblib pode falhar
-# ao despicklar ou mudar de comportamento silenciosamente.
-# Confira a versão local com:  python -c "import sklearn; print(sklearn.__version__)"
-#
-# Para fixar as versões instaladas no .venv (PowerShell, com o .venv ativo):
-#   $diretas = "streamlit","pandas","numpy","scikit-learn","joblib","plotly","pyarrow"
-#   python -m pip freeze | Where-Object { ($_ -split "==")[0] -in $diretas }
+# ⚠️ REGRA DE OURO: as versões batem com o .venv em que o modelo foi treinado
+# (models/metadados_modelo.json). Outra versão de scikit-learn ou LightGBM pode
+# falhar ao carregar o pipeline_final.joblib ou mudar as previsões em silêncio.
 
-# ── Core ────────────────────────────────────────────────────────
-streamlit>=1.36
-pandas
-numpy
-scikit-learn==1.8.0          # ← AJUSTE para a versão de treino do projeto
-joblib
+# ── App ─────────────────────────────────────────────────────────
+streamlit==1.67.0
+plotly==7.2.0
 
-# ── Visualização ────────────────────────────────────────────────
-plotly                        # gráficos interativos no app
-# matplotlib                  # descomente se o app renderizar figuras matplotlib
+# ── Modelo (mesmas versões do treino) ───────────────────────────
+scikit-learn==1.8.0
+lightgbm==4.7.0
+joblib==1.6.0
 
-# ── I/O de dados ────────────────────────────────────────────────
-pyarrow                       # ler/escrever .parquet
-# openpyxl                    # descomente se o app ler .xlsx
+# ── Dados ───────────────────────────────────────────────────────
+pandas==3.1.1
+numpy==2.5.5
+pyarrow==26.0.1               # ler os .parquet de data/processed
 
-# ── Extras do modelo (descomente se o app carregar um modelo que precise deles)
-# xgboost
-lightgbm==4.7.0               # o modelo final (NB04); mesma versão do treino
-# imbalanced-learn            # se o pipeline salvo usar ImbPipeline / SMOTE
-# shap                        # se o app exibir interpretabilidade SHAP
+# ── Configuração (src/config.py lê o configs/config.yaml) ───────
+pyyaml==6.0.4
