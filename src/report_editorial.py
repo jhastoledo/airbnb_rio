@@ -470,8 +470,8 @@ main {{ padding:40px 24px 80px; }}
 .sum-n {{ font-family:var(--mono); color:var(--texto2); margin-right:.8em; font-size:.85em; }}
 .secao {{ padding-top:72px; }}
 .secao-cabeca {{ position:relative; margin-bottom:1.6em !important; }}
-.secao-n {{ display:block; font-family:var(--serif); font-size:4.5rem; font-weight:300; line-height:1;
-  color:transparent; -webkit-text-stroke:1px var(--borda); margin-bottom:.15em; }}
+.secao-n {{ display:block; font-family:var(--serif); font-size:4.5rem; font-weight:400; line-height:1;
+  color:rgba(227,179,65,.12); -webkit-text-stroke:1.5px rgba(227,179,65,.85); margin-bottom:.15em; }}
 .secao h2 {{ font-family:var(--serif); font-size:clamp(1.9rem,3.4vw,2.6rem); line-height:1.12;
   letter-spacing:-.01em; font-weight:650; margin:.25em 0 0; }}
 .lista {{ padding-left:1.1em; margin:0 auto 1.4em; }}
