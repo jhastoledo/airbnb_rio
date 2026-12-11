@@ -4,7 +4,7 @@
 
 > Modelo que estima o preço da diária de um **anúncio novo** do Airbnb no Rio de Janeiro a partir do cadastro: tamanho, localização, tipo e amenidades. No teste, metade das previsões erra menos de **27%**, contra 44% de um chute pela mediana. Nos anúncios com preço validado por avaliações, o erro típico cai para **25%**.
 
-**App:** em breve · **Relatório:** [`reports/relatorio_final.html`](reports/relatorio_final.html)
+**App:** em breve · **Relatório:** [ver online](https://jhastoledo.github.io/airbnb_rio/reports/relatorio_final.html)
 
 ## Destaques
 
